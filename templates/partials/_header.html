@@ -1,0 +1,12 @@
+<header>
+    <nav>
+        <a href="/">MyTODO</a>
+        {% if context.username %}
+            <span>{{ context.username }}</span>
+            <a href="/usuario/logout">(Logout)</a>
+        {% else %}
+            <span>Convidado:</span>
+            <a href="/usuario/entrar">Entrar</a>
+        {% endif %}
+    </nav>
+</header>

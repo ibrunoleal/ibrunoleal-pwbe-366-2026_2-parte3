@@ -1,0 +1,37 @@
+{% block title %}Login - MyTODO{% endblock %}
+
+{% block styles %}
+{% endblock %}
+
+{% block content %}
+<div>
+    {% if context.erros is defined and context.erros is not none %}
+    <ul>
+        {% for erro in context.erros %}
+        <li>{{ erro }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</div>
+<section>
+    <form method="post" action="/usuario/login">
+        <h1>Criar conta</h1>
+        <div>
+            <label for="username">Nome de usuário</label>
+            <input id="username" name="username" type="text">
+        </div>
+        <div>
+            <label for="password">Senha</label>
+            <input id="password" name="password" type="password">
+
+        </div>
+        <div>
+            <button type="submit">Entrar</button>
+        </div>
+    </form>
+    <div>
+        <span>Não tem uma conta:</span>
+        <a href="/usuario/novo">Criar</a>
+    </div>
+</section>
+{% endblock %}
