@@ -4,6 +4,7 @@ from database.sqlitedb import SQLiteDB
 
 from routers.index_router import adicionar_rotas as adicionar_rotas_de_index
 from routers.usuario_router import adicionar_rotas as adicionar_rotas_de_usuario
+from routers.tarefa_router import adicionar_rotas as adicionar_rotas_de_tarefa
 
 app = Flask(__name__)
 
@@ -16,4 +17,5 @@ db.desconectar() # Fecha a conexão com o banco de dados
 
 adicionar_rotas_de_index(app=app)
 adicionar_rotas_de_usuario(app=app)
+adicionar_rotas_de_tarefa(app=app)
 

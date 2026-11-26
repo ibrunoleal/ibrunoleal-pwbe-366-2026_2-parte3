@@ -1,4 +1,5 @@
 from flask import render_template, request, redirect, session
+from werkzeug.security import check_password_hash, generate_password_hash
 
 from models.usuario import User
 
@@ -25,16 +26,22 @@ def cadastrar():
     dados = request.form
     user = User(data=dados)
     user.validate()
-    print(user.data)
     if len(user.errors) == 0:
+        password = user.data.get('password')
+        password_hash = generate_password_hash(password=password)
+        user.data['password'] = password_hash
         res = user.save()
         if res == True:
             # inseriu com sucesso, ir para pagina inicial ou de login
             return redirect('/')
+        else:
+            # problema ao inserir no banco
+            erros = ['nao foi possivel salvar na base de dados']
+            return exibir_form_de_cadastro(erros=erros)
     else:
         return exibir_form_de_cadastro(erros=user.errors)
 
-def entrar():
+def login():
     """
     Realiza o login do usuário.
     1. recupera os dados de login da requisição;
@@ -56,7 +63,9 @@ def entrar():
         usuario_recuperado = user.get_one_by_username(usuario.data.get('username'))
         # caso o usuario exista comparar as senhas
         if usuario_recuperado is not None:
-            if usuario_recuperado.get('password') == usuario.data.get('password'):
+            password_digitado = usuario.data.get('password')
+            password_do_banco = usuario_recuperado.get('password')
+            if check_password_hash(password=password_digitado, pwhash=password_do_banco):
                 # se conferir adicionar o usuario na sessao e redirecionar
                 session['username'] = usuario_recuperado.get('username')
                 return redirect('/')

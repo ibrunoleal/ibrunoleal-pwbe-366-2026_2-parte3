@@ -2,7 +2,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
     username TEXT PRIMARY KEY NOT NULL
         CHECK (length(trim(username)) > 0 AND length(username) <= 20),
     password TEXT NOT NULL UNIQUE
-        CHECK (length(trim(password)) > 0 AND length(password) <= 30)
+        CHECK (length(trim(password)) > 0 AND length(password) <= 300)
 );
 
 CREATE TABLE IF NOT EXISTS tarefas (

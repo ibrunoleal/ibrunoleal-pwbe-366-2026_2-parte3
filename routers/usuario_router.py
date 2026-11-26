@@ -1,6 +1,12 @@
 from flask import Flask
 
-from controllers.usuario_controller import exibir_form_de_cadastro, cadastrar, exibir_form_de_entrada, entrar, logout
+from controllers.usuario_controller import (
+    exibir_form_de_cadastro,
+    cadastrar,
+    exibir_form_de_entrada,
+    login,
+    logout,
+)
 
 
 def adicionar_rotas(app: Flask):
@@ -25,12 +31,12 @@ def adicionar_rotas(app: Flask):
     app.add_url_rule(
         rule="/usuario/login",
         endpoint="usuario_login",
-        view_func=entrar,
+        view_func=login,
         methods=["POST"],
     )
     app.add_url_rule(
         rule="/usuario/logout",
         endpoint="usuario_logout",
         view_func=logout,
-        methods=['GET']
+        methods=["GET"],
     )

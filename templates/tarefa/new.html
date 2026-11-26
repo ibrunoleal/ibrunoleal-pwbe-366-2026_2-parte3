@@ -1,0 +1,32 @@
+{% block title %}Nova tarefa - MyTODO{% endblock %}
+
+{% block styles %}
+{% endblock %}
+
+{% block content %}
+<div>
+    {% if context.erros is defined and context.erros is not none %}
+    <ul>
+        {% for erro in context.erros %}
+        <li>{{ erro }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</div>
+<section>
+    <form method="post" action="">
+        <h1>Criar tarefa</h1>
+        <div>
+            <label for="titulo">titulo:</label>
+            <input id="titulo" name="titulo" type="text">
+        </div>
+        <div>
+            <label for="conteudo">Senha</label>
+            <textarea name="conteudo" id="conteudo"></textarea>
+        </div>
+        <div>
+            <button type="submit">Salvar</button>
+        </div>
+    </form>
+</section>
+{% endblock %}
