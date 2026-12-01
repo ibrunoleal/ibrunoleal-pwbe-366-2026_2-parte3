@@ -7,8 +7,10 @@ CREATE TABLE IF NOT EXISTS usuarios (
 
 CREATE TABLE IF NOT EXISTS tarefas (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username_fk TEXT NOT NULL,
     titulo TEXT NOT NULL
         CHECK (length(trim(titulo)) >= 3 AND length(titulo) <= 50),
     conteudo TEXT
-        CHECK (length(conteudo) <= 300)
+        CHECK (length(conteudo) <= 300),
+    FOREIGN KEY (username_fk) REFERENCES usuarios(username)
 );

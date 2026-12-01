@@ -18,7 +18,7 @@ class UsuarioDAO:
         password = dados_do_usuario.get('password')
         valores  = (username, password)
         resultado = self.db.executar(query=sql, params=valores)
-        self.db.desconectar
+        self.db.desconectar()
         return resultado
 
     def read_one_by_username(self, username: str):

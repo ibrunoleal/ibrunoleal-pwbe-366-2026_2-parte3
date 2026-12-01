@@ -1,3 +1,6 @@
+from daos.tarefa_dao import TarefaDAO
+
+
 class Tarefa:
     def __init__(self, data: dict=None):
         self.data = data
@@ -34,7 +37,12 @@ class Tarefa:
         """
         Salva uma tarefa para o dado usuario.
         """
-        pass
+        tarefa = TarefaDAO()
+        resultado = tarefa.create(dados_da_tarefa=self.data, username=username)
+        if resultado == 1:
+            return True
+        else:
+            return False
 
     def get_all(self, username: str):
         """
